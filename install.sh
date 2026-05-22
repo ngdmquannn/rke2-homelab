@@ -3,7 +3,7 @@
 # Lab 6 - RKE2 cluster bootstrap (1 master + 2 workers)
 #
 # Cách dùng:
-#   curl -sfL https://raw.githubusercontent.com/<user>/<repo>/main/install.sh | bash
+#   curl -sfL https://raw.githubusercontent.com/ngdmquannn/rke2-homelab/main/install.sh | bash
 #   hoặc tải về:  bash install.sh
 #
 # Script sẽ:
@@ -16,8 +16,8 @@
 set -euo pipefail
 
 # ---- Cấu hình ----
-REPO_RAW="https://raw.githubusercontent.com/CHANGE_ME/lab6-rke2/main"
-WORKDIR="${LAB6_DIR:-$HOME/lab6-rke2}"
+REPO_RAW="https://raw.githubusercontent.com/ngdmquannn/rke2-homelab/main"
+WORKDIR="${LAB6_DIR:-$HOME/rke2-homelab}"
 RKE2_VERSION="v1.30.5+rke2r1"
 
 C_GREEN='\033[0;32m'; C_YELLOW='\033[1;33m'; C_RED='\033[0;31m'; C_BLUE='\033[0;34m'; C_OFF='\033[0m'
