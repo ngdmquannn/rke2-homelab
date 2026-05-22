@@ -1,0 +1,9 @@
+---
+# ===========================================================
+# Lab 6 - Biến chung cho cluster
+# Thay master_ip cho khớp inventory (X là 2 số cuối MSSV).
+# ===========================================================
+
+rke2_version: "v1.30.5+rke2r1"
+rke2_token: "lab6-uit-secret-token"
+master_ip: "192.168.164.141"

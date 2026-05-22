@@ -1,0 +1,44 @@
+# ===========================================================
+# Lab 6 - B.5.c (Cách 17.B): Helm values cho ingress-nginx
+# (chỉ dùng cho HƯỚNG 2 - đã disable rke2-ingress-nginx mặc định)
+#
+# Cách dùng:
+#   helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+#   helm repo update
+#   helm install ingress-nginx ingress-nginx/ingress-nginx \
+#     --namespace ingress-nginx \
+#     --create-namespace \
+#     -f ingress-nginx-values.yaml \
+#     --wait
+# ===========================================================
+
+controller:
+  # Bật service kiểu LoadBalancer để MetalLB cấp IP
+  service:
+    enabled: true
+    type: LoadBalancer
+
+  # publishService: ingress controller sẽ ghi external IP
+  # vào status của các Ingress object, giúp các tool khác
+  # (cert-manager, external-dns...) đọc được.
+  publishService:
+    enabled: true
+
+  # IngressClass mặc định cho cluster (các Ingress object
+  # không khai báo ingressClassName sẽ tự match vào đây).
+  ingressClassResource:
+    name: nginx
+    enabled: true
+    default: true
+    controllerValue: "k8s.io/ingress-nginx"
+
+  # Giảm replica xuống 1 cho môi trường lab (production nên để 2-3)
+  replicaCount: 1
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi

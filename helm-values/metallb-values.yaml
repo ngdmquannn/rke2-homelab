@@ -1,0 +1,43 @@
+# ===========================================================
+# Lab 6 - B.4.e: Helm values cho MetalLB (Option B)
+#
+# Cách dùng:
+#   helm repo add metallb https://metallb.github.io/metallb
+#   helm repo update
+#   helm install metallb metallb/metallb \
+#     --namespace metallb-system \
+#     --create-namespace \
+#     --version 0.14.8 \
+#     -f metallb-values.yaml \
+#     --wait
+#
+# Các giá trị bên dưới là tối thiểu cho môi trường lab.
+# Có thể bỏ trống file này nếu muốn dùng default.
+# ===========================================================
+
+# Bật speaker (DaemonSet quảng bá ARP/NDP cho L2 mode)
+speaker:
+  enabled: true
+
+# Controller xử lý IPAddressPool CRDs
+controller:
+  enabled: true
+
+# Tài nguyên tối thiểu cho lab (giảm để khỏi tốn RAM)
+controller:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+speaker:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi

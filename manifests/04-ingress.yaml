@@ -1,0 +1,31 @@
+# ===========================================================
+# Lab 6 - B.5.d: Ingress object
+#
+# Apply SAU khi đã có Ingress Controller (Hướng 1 hoặc Hướng 2)
+# lấy được EXTERNAL-IP từ MetalLB.
+#
+#   kubectl patch svc web-svc -p '{"spec":{"type":"ClusterIP"}}'
+#   kubectl apply -f 04-ingress.yaml
+#   kubectl get ingress
+#
+# Thay nhomX.local thành domain của nhóm.
+# ===========================================================
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: nhomX.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web-svc
+                port:
+                  number: 80

@@ -1,0 +1,18 @@
+all:
+  children:
+    master:
+      hosts:
+        uit-rke-worker3:
+          ansible_host: uit-rke-worker3
+          ansible_user: quanndm
+          ansible_port: 22
+    worker:
+      hosts:
+        uit-rke-worker4:
+          ansible_host: uit-rke-worker4
+          ansible_user: quanndm
+          ansible_port: 22
+        uit-rke-worker5:
+          ansible_host: uit-rke-worker5
+          ansible_user: quanndm
+          ansible_port: 22

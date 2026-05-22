@@ -1,0 +1,25 @@
+# ===========================================================
+# Lab 6 - B.5.b: Hướng 1 - Dùng rke2-ingress-nginx có sẵn
+#
+# File này KHÔNG apply bằng kubectl, mà phải đặt trên MASTER tại:
+#   /var/lib/rancher/rke2/server/manifests/rke2-ingress-nginx-config.yaml
+#
+# RKE2 sẽ tự re-apply HelmChart với values mới. Đợi khoảng
+# 30-60s và kiểm tra:
+#   kubectl get svc -n kube-system rke2-ingress-nginx-controller
+#
+# Service mới sẽ có EXTERNAL-IP do MetalLB cấp.
+# ===========================================================
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: rke2-ingress-nginx
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    controller:
+      service:
+        enabled: true
+        type: LoadBalancer
+      publishService:
+        enabled: true
