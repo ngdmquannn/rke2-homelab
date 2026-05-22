@@ -1,9 +1,15 @@
 ---
 # ===========================================================
 # Lab 6 - Biến chung cho cluster
-# Thay master_ip cho khớp inventory (X là 2 số cuối MSSV).
+#
+# >>> SỬA TRƯỚC KHI CHẠY <<<
+#   - master_ip : IP node master, phải khớp ansible_host
+#                 của k8s-master trong inventories.yaml
+#                 (X = 2 số cuối MSSV)
+#   - rke2_token: chuỗi bí mật để worker join cluster,
+#                 đặt giá trị bất kỳ nhưng nên đổi khác mặc định
 # ===========================================================
 
 rke2_version: "v1.30.5+rke2r1"
-rke2_token: "lab6-uit-secret-token"
-master_ip: "192.168.164.141"
+rke2_token: "doi-token-bi-mat-cua-ban"
+master_ip: "192.168.X.10"

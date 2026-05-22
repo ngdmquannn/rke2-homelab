@@ -1,0 +1,57 @@
+---
+# ===========================================================
+# Lab 6 - B.5 Hướng 1: Cấu hình rke2-ingress-nginx có sẵn
+#
+# RKE2 cài sẵn rke2-ingress-nginx nhưng controller dùng
+# hostPort -> không có Service LoadBalancer. Playbook này
+# đặt HelmChartConfig vào thư mục auto-deploy của RKE2 để
+# bật Service type LoadBalancer -> MetalLB cấp EXTERNAL-IP.
+#
+# Cách chạy:
+#   ansible-playbook ingress-nginx.yml
+#
+# Sau đó kiểm tra (export KUBECONFIG trước):
+#   kubectl get svc -n kube-system rke2-ingress-nginx-controller
+# ===========================================================
+
+- name: Cấu hình rke2-ingress-nginx Service LoadBalancer
+  hosts: master
+  become: true
+  tasks:
+    - name: Đặt HelmChartConfig vào thư mục auto-deploy của RKE2
+      ansible.builtin.copy:
+        dest: /var/lib/rancher/rke2/server/manifests/rke2-ingress-nginx-config.yaml
+        mode: "0600"
+        content: |
+          apiVersion: helm.cattle.io/v1
+          kind: HelmChartConfig
+          metadata:
+            name: rke2-ingress-nginx
+            namespace: kube-system
+          spec:
+            valuesContent: |-
+              controller:
+                service:
+                  enabled: true
+                  type: LoadBalancer
+                publishService:
+                  enabled: true
+
+    - name: Đợi RKE2 helm-controller tạo Service rke2-ingress-nginx-controller
+      ansible.builtin.shell: |
+        set -o pipefail
+        /var/lib/rancher/rke2/bin/kubectl \
+          --kubeconfig /etc/rancher/rke2/rke2.yaml \
+          get svc -n kube-system rke2-ingress-nginx-controller \
+          --no-headers 2>/dev/null | awk '{print $4}'
+      args:
+        executable: /bin/bash
+      register: ingress_svc
+      retries: 24
+      delay: 5
+      until: ingress_svc.stdout is match('^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$')
+      changed_when: false
+
+    - name: EXTERNAL-IP của Ingress Controller
+      ansible.builtin.debug:
+        msg: "rke2-ingress-nginx-controller EXTERNAL-IP = {{ ingress_svc.stdout }}"

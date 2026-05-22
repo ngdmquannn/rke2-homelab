@@ -1,18 +1,27 @@
+# ===========================================================
+# Lab 6 - Inventory: khai báo 3 node của cluster
+#
+# >>> SỬA TRƯỚC KHI CHẠY <<<
+#   - ansible_host : IP thật của từng máy (X = 2 số cuối MSSV)
+#   - ansible_user : user SSH có quyền sudo trên các node
+#
+# Master nằm trong group 'master', 2 worker trong group 'worker'.
+# ===========================================================
 all:
   children:
     master:
       hosts:
-        uit-rke-worker3:
-          ansible_host: uit-rke-worker3
-          ansible_user: quanndm
+        k8s-master:
+          ansible_host: 192.168.X.10
+          ansible_user: ubuntu
           ansible_port: 22
     worker:
       hosts:
-        uit-rke-worker4:
-          ansible_host: uit-rke-worker4
-          ansible_user: quanndm
+        k8s-worker-1:
+          ansible_host: 192.168.X.11
+          ansible_user: ubuntu
           ansible_port: 22
-        uit-rke-worker5:
-          ansible_host: uit-rke-worker5
-          ansible_user: quanndm
+        k8s-worker-2:
+          ansible_host: 192.168.X.12
+          ansible_user: ubuntu
           ansible_port: 22

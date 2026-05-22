@@ -1,0 +1,15 @@
+# ===========================================================
+# Lab 6 - Kustomize root for NGINX custom HTML
+#
+# Apply:     kubectl apply -k .
+# Xem truoc: kubectl kustomize .
+# ===========================================================
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - manifests/05-nginx-custom.yaml
+configMapGenerator:
+  - name: web-html
+    files:
+      - index.html=public/index.html

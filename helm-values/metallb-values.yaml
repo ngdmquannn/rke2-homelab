@@ -15,16 +15,9 @@
 # Có thể bỏ trống file này nếu muốn dùng default.
 # ===========================================================
 
-# Bật speaker (DaemonSet quảng bá ARP/NDP cho L2 mode)
-speaker:
-  enabled: true
-
 # Controller xử lý IPAddressPool CRDs
 controller:
   enabled: true
-
-# Tài nguyên tối thiểu cho lab (giảm để khỏi tốn RAM)
-controller:
   resources:
     requests:
       cpu: 50m
@@ -33,7 +26,9 @@ controller:
       cpu: 200m
       memory: 128Mi
 
+# Speaker (DaemonSet quảng bá ARP/NDP cho L2 mode)
 speaker:
+  enabled: true
   resources:
     requests:
       cpu: 50m

@@ -9,7 +9,8 @@
 #   - không trùng với DHCP range của router
 #   - không trùng IP đang được dùng
 #
-# Thay X bằng 2 số cuối MSSV.
+# >>> SỬA dải IP bên dưới cho khớp subnet của bạn <<<
+# (X = 2 số cuối MSSV, dùng dải IP trống cuối subnet)
 # ===========================================================
 apiVersion: metallb.io/v1beta1
 kind: IPAddressPool

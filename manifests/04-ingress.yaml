@@ -8,7 +8,8 @@
 #   kubectl apply -f 04-ingress.yaml
 #   kubectl get ingress
 #
-# Thay nhomX.local thành domain của nhóm.
+# >>> SỬA 'host' bên dưới thành domain của nhóm bạn <<<
+# Backend trỏ web-custom-svc để serve trang HTML custom.
 # ===========================================================
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -26,6 +27,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: web-svc
+                name: web-custom-svc
                 port:
                   number: 80
